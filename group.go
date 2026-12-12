@@ -49,6 +49,11 @@ func (n *NamedDatatype) Name() string {
 	return n.name
 }
 
+// Address returns the object header address (for internal/debugging use).
+func (n *NamedDatatype) Address() uint64 {
+	return n.address
+}
+
 // Datatype returns the underlying datatype definition.
 func (n *NamedDatatype) Datatype() *core.DatatypeMessage {
 	return n.datatype
@@ -179,6 +184,11 @@ type Group struct {
 // Name returns the group's name.
 func (g *Group) Name() string {
 	return g.name
+}
+
+// Address returns the object header address, or zero when no header is known.
+func (g *Group) Address() uint64 {
+	return g.address
 }
 
 // Children returns all child objects (groups and datasets) within this group.
